@@ -257,8 +257,9 @@ async function ensureRoomFromSession(session) {
 
 function registerGameHandler(io) {
   io.on("connection", (socket) => {
-    socket.on("join_session", async ({ code, role }) => {
+    socket.on("join_session", async (payload) => {
       try {
+        const { code, role } = payload ?? {};
         const tokenUser = getTokenUser(socket);
         if (!tokenUser) {
           socket.emit("error_message", { message: "Connexion requise" });
@@ -362,8 +363,9 @@ function registerGameHandler(io) {
       }
     });
 
-    socket.on("submit_answer", async ({ answerId }) => {
+    socket.on("submit_answer", async (payload) => {
       try {
+        const { answerId } = payload ?? {};
         const room = roomManager.getRoom(socket.data.roomCode);
         if (!room || room.status !== "playing") return;
         if (room.questionClosedForIndex === room.currentQuestionIndex) return;

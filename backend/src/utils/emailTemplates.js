@@ -1,3 +1,9 @@
+const HTML_ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
+}
+
 function baseEmailLayout({ title, content, footerNote }) {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -69,7 +75,7 @@ function getVerificationEmailHtml({ username, link, expireHours }) {
       Confirmez votre compte
     </h1>
     <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #c4c0db;">
-      Bonjour <strong style="color: #ffffff;">${username}</strong>,
+      Bonjour <strong style="color: #ffffff;">${escapeHtml(username)}</strong>,
     </p>
     <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.6; color: #c4c0db;">
       Bienvenue sur Buzzr ! Cliquez sur le bouton ci-dessous pour valider votre adresse e-mail et commencer à jouer.
@@ -113,7 +119,7 @@ function getResetEmailHtml({ username, link, expireHours }) {
       Réinitialisation de mot de passe
     </h1>
     <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #c4c0db;">
-      Bonjour <strong style="color: #ffffff;">${username}</strong>,
+      Bonjour <strong style="color: #ffffff;">${escapeHtml(username)}</strong>,
     </p>
     <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.6; color: #c4c0db;">
       Une demande de réinitialisation de mot de passe a été demandée pour votre compte Buzzr. Cliquez sur le bouton ci-dessous pour choisir votre nouveau mot de passe :
