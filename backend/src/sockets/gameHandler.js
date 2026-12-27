@@ -66,7 +66,9 @@ function endQuestion(io, room) {
 
   if (room.currentQuestionIndex >= room.quiz.questions.length) {
     room.status = "finished";
-    sessionModel.updateStatus(room.sessionId, "finished");
+    sessionModel.updateStatus(room.sessionId, "finished").catch((err) => {
+      console.error("endQuestion:", err);
+    });
     finalizeGameStats(room).catch((err) => {
       console.error("finalizeGameStats:", err);
     });
